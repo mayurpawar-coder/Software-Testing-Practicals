@@ -1,0 +1,90 @@
+PRACTICAL 1 – LIST OPERATIONS AND LIST COMPREHENSION
+
+PART A – LIST OPERATIONS
+fruits = ["apple", "mango", "banana", "pinapple", "orange", "grapes", "kiwi"];
+print(*fruits)
+
+# accessing elements (indexing)
+# first fruit
+print(fruits[0])
+
+# accessing elements (indexing)
+# third and fifth fruit
+print(fruits[4])
+print(fruits[2])
+
+# accessing elements (indexing)
+# last fruit
+print(fruits[-3])
+
+# getting fruits from 3rd to 5th
+# getting first 3 fruits
+print(fruits[2:5])
+
+# getting all fruits except the first two.
+print(fruits[2:])
+
+# adding a new fruits
+fruits.append("watermealon")
+print(fruits)
+
+# removing "banana"
+fruits.remove("banana")
+print(fruits)
+
+# removing the specified one or indexed one from the list
+fruits.pop()
+print(fruits)
+
+# Sort - the list (alphabetical order)
+fruits.sort()
+print(fruits)
+
+# reverse
+fruits.reverse()
+print(fruits)
+
+# Search from an item
+# Check if "apple" in the list
+if "apple" in fruits:
+    print("apple is available")
+
+# Search from an item
+# Check if "cherry" in the list
+if "cherry" not in fruits:
+    print("cherry is not available")
+
+RECORDED OUTPUT
+apple , mango banana pineapple orange grapes kiwi
+apple
+orange
+banana.
+orange
+['banana', 'pineapple', 'orange']
+['banana', 'pineapple', 'orange', 'grapes', 'kiwi']
+['apple', 'mango', 'banana', 'pineapple', 'orange', 'grapes', 'kiwi', 'watermelon']
+['apple', 'mango', 'pineapple', 'orange', 'grapes', 'kiwi', 'watermelon']
+['apple', 'mango', 'pineapple', 'orange', 'grapes', 'kiwi']
+['apple', 'grapes', 'kiwi', 'mango', 'orange', 'pinapple']
+['pineapple', 'orange', 'mango', 'kiwi', 'grapes', 'apple']
+apple is available
+cherry is not available.
+
+PART B – LIST COMPREHENSION
+# original list
+numbers = [10, 20, 30, 40, 50, 60]
+print("original list:")
+print(numbers)
+
+# New list
+new_list = [x+5 for x in numbers]
+print("new list after adding 5:")
+print(new_list)
+
+RECORDED OUTPUT
+Original list :
+10 20 30 40 50 60
+new list after adding 5 :
+15 25 35 45 55 65
+
+NOTES: Source spells pinapple and watermealon; output spelling differs. fruits[-3] is not the last item. Handwritten output formatting differs from actual Python list printing.

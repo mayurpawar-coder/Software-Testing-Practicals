@@ -1,0 +1,53 @@
+PRACTICAL 8 – SQLITE DATABASE CONNECTION
+
+PART A – CREATE DATABASE AND TABLE
+import sqlite3
+
+def __init_database():
+    # This automatically creates 'my_database.db' if it doesn't exist
+    conn = sqlite3.connect('my_database.db')
+    cursor = conn.cursor()
+
+    # Create a dummy table to finalize database creation
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+    print("Database and table successfully created.")
+
+if __name__ == "__main__":
+    __init_database()
+
+OUTPUT
+Database and table successfully created.
+
+PART B – ESTABLISH DATABASE CONNECTION
+#example(cursor object eg.)
+import sqlite3
+
+# 1. Connect to the database file
+conn = sqlite3.connect("my_database.db")
+
+# 2. Create a cursor object to execute queries
+cursor = conn.cursor()
+
+# 3. Perform database operations
+cursor.execute("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT)")
+
+# 4. Commit changes (crucial for INSERT, UPDATE, DELETE)
+conn.commit()
+
+# 5. Always close the connection when done
+conn.close()
+
+print("connection estanlised...")
+
+OUTPUT
+connection estanlised...
+
+NOTE: Output spelling "estanlised" is retained as transcribed; original handwriting was unclear.

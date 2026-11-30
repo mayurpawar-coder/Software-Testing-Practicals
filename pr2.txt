@@ -1,0 +1,29 @@
+PRACTICAL 2 – COUNT UPPERCASE AND LOWERCASE LETTERS
+
+METHOD 1
+# calculating upper & lower case letters
+def count_case_functional(text: str):
+    # map applies the method to each character and adds up the trues (1's)
+    upper_count = sum(map(str.isupper, text))
+    lower_count = sum(map(str.islower, text))
+    return {"uppercase": upper_count, "lowercase": lower_count}
+
+result = count_case_functional("Hello World!")
+print(result)
+
+OUTPUT
+{'uppercase': 2, 'lowercase': 8}
+
+METHOD 2
+# Accepting string using input function
+str = input("Type any string:")
+lower = 0 , upper = 0    # [UNCLEAR: exact original line]
+for i in str:
+    if (i.islower()):
+        lower += 1
+    else:
+        upper += 1
+print("The number of lower characters is:", lower)
+print("The number of upper character is:", upper)
+
+NOTES: Reconstructed from faint mirrored writing; original page was not clearly readable. The counter initialization is uncertain and as transcribed is not valid initialization of two counters. Else also counts spaces and punctuation as uppercase.

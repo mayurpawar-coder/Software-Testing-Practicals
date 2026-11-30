@@ -1,0 +1,127 @@
+PRACTICAL 6 – PANDAS DATA MANIPULATION
+
+PART A – READ EXCEL
+import pandas as pd
+# input EXCEL file
+# create a dataframe to read excel file
+dataframe = pd.read_excel(r"C:\Users\LENOVO\Desktop\student.xlsx")
+print("Our dataFrame....")
+print(dataframe)
+
+OUTPUT
+Our dataFrame....
+  Unnamed: 0 Unnamed: 1
+0    Student       Rank
+1      Virat          1
+2      Rohit          2
+3     Yuvraj          3
+4     Sachin          4
+5     Jadeja          5
+6        Raj          6
+
+PART B – BASIC DATA MANIPULATION
+# Basic data manipulation
+import pandas as pd
+df = pd.DataFrame()
+df['Name'] = ['John', 'Sneha', 'Lalita', 'Olivia']
+df['Age'] = [20, 19, 21, 18]
+df['Student'] = [True, True, False, True]
+print(df)
+
+OUTPUT
+     Name  Age  Student
+0    John   20     True
+1   Sneha   19     True
+2  Lalita   21    False
+3  Olivia   18     True
+
+ADDING ROW
+new_row = pd.DataFrame([['Sophia', 22, False]], columns=['Name', 'Age', 'Student'])
+df = pd.concat([df, new_row], ignore_index=True)
+print(df)
+
+OUTPUT
+     Name  Age  Student
+0    John   20     True
+1   Sneha   19     True
+2  Lalita   21    False
+3  Olivia   18     True
+4  Sophia   22    False
+
+GETTING SHAPE AND INFO
+print(df.shape)
+print(df.info())
+
+OUTPUT
+(5, 3)
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 5 entries, 0 to 4
+Data columns (total 3 columns):
+ #   Column   Non-Null Count  Dtype
+---  ------   --------------  -----
+ 0   Name     5 non-null      object
+ 1   Age      5 non-null      int64
+ 2   Student  5 non-null      bool
+dtypes: bool(1), int64(1), object(1)
+memory usage: 217.0+ bytes
+None
+
+DESCRIBE
+print(df.describe())
+
+OUTPUT
+             Age
+count   5.000000
+mean   20.000000
+std     1.581139
+min    18.000000
+25%    19.000000
+50%    20.000000
+75%    21.000000
+max    22.000000
+
+DROPPING COLUMNS
+df2 = df.drop('Age', axis=1)
+print(df2)
+
+OUTPUT
+     Name  Student
+0    John     True
+1   Sneha     True
+2  Lalita    False
+3  Olivia     True
+4  Sophia    False
+
+DROPPING ROWS
+df2 = df2.drop(2, axis=0)
+print(df2)
+
+OUTPUT
+     Name  Student
+0    John     True
+1   Sneha     True
+3  Olivia     True
+4  Sophia    False
+
+FILTERING DATA
+Filtering Data
+print(df[df['Age'] > 19])
+
+OUTPUT
+     Name  Age  Student
+0    John   20     True
+2  Lalita   21    False
+4  Sophia   22    False
+
+SORTING DATA
+print(df.sort_values(by='Age'))
+
+OUTPUT
+     Name  Age  Student
+3  Olivia   18     True
+1   Sneha   19     True
+0    John   20     True
+2  Lalita   21    False
+4  Sophia   22    False
+
+NOTE: "Filtering Data" is retained without # as transcribed; that line would cause a syntax error if run. Excel output has Unnamed headers.

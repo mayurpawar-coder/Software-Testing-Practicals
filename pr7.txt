@@ -1,0 +1,23 @@
+PRACTICAL 7 – MATPLOTLIB BAR CHART
+
+import matplotlib.pyplot as plt
+subjects=["Math","English","Science","Computer"]
+marks=[80,75,90,85]
+plt.bar(subjects, marks)
+plt.title("student marks")
+plt.xlabel("subjects")
+plt.ylabel("marks")
+plt.show()
+
+OUTPUT
+Bar chart values:
+Math       80
+English    75
+Science    90
+Computer   85
+
+Chart title: student marks
+X-axis label: subjects
+Y-axis label: marks
+
+NOTE: Chart values are transcribed from the supplied practical notes; the cursor partly obscured labels in the image.

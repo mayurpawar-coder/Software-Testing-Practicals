@@ -1,0 +1,112 @@
+PRACTICAL 10 – SQLITE CRUD OPERATIONS
+
+AIM
+Develop Python functions to perform CRUD operations (Create, Read, Update, Delete) on an SQLite database.
+
+PROGRAM
+import sqlite3
+
+#connect to sqlite database
+conn = sqlite3.connect("students.db")
+cursor = conn.cursor()
+
+#create table
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    age INTEGER,
+    grade TEXT
+)
+""")
+
+conn.commit()
+print("Table created Successfully.")
+
+# ------- CREATE -------
+def add_student(name, age, grade):
+    cursor.execute("""
+    INSERT INTO students (name, age, grade)
+    VALUES (?, ?, ?)
+    """, (name, age, grade))
+
+    conn.commit()
+    print(f"Student {name} added Successfully.")
+
+# ------- READ -------
+def fetch_all_students():
+    cursor.execute("SELECT * FROM students")
+    rows = cursor.fetchall()
+    print("\nStudent Records:")
+    for row in rows:
+        print(row)
+
+# ------- UPDATE -------
+def update_student(student_id, new_name, new_age, new_grade):
+    cursor.execute("""
+    UPDATE students
+    SET name=?, age=?, grade=?
+    WHERE id=?
+    """, (new_name, new_age, new_grade, student_id))
+
+    conn.commit()
+    print("Student updated Successfully.")
+
+# ------- DELETE -------
+def delete_student(student_id):
+    cursor.execute(
+        "DELETE FROM students WHERE id=?",
+        (student_id,)
+    )
+
+    conn.commit()
+    print(f"Student with ID {student_id} deleted Successfully.")
+
+#Create
+add_student("Mohit Kumar", 20, "A")
+add_student("Anjali Singh", 22, "B")
+
+# Read
+fetch_all_students()
+
+# Update
+update_student(1, "Mohit Singh", 21, "A+")
+
+# Read Again
+fetch_all_students()
+
+# Delete
+delete_student(2)
+
+#Read Again
+fetch_all_students()
+
+#Close connection
+conn.close()
+print("Database connection closed.")
+
+RECORDED OUTPUT
+#Connect to sqlite database
+Table created Successfully
+
+#Create
+Student Mohit Kumar added Successfully.
+Student Anjali Singh added Successfully.
+
+#read
+Student Records:
+(1, 'Mohit Kumar', 20, 'A')
+(2, 'Anjali Singh', 22, 'B')
+
+#Update
+Student updated Successfully.
+
+#read again
+Student Records:
+(1, 'Mohit Singh', 21, 'A+')
+(2, 'Anjali Singh', 22, 'B')
+
+#delete
+Student with ID 2 deleted Successfully.
+
+NOTE: Final read after deletion and connection-closed output were not visible in the supplied practical transcription. Re-running may retain old rows because the table is not cleared first.

@@ -1,0 +1,80 @@
+PRACTICAL 9 – SQLITE SELECT QUERIES
+
+PART A – CREATE DATABASE AND INSERT RECORDS
+import sqlite3
+
+# Connect to database
+conn = sqlite3.connect("student.db")
+
+# Create cursor
+cursor = conn.cursor()
+
+# Create table
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS student(
+    roll INTEGER PRIMARY KEY,
+    name TEXT,
+    marks INTEGER
+)
+""")
+
+# Delete old records (optional)
+cursor.execute("DELETE FROM student")
+
+# Insert student data
+cursor.execute("INSERT INTO student VALUES (1,'Rahul',85)")
+cursor.execute("INSERT INTO student VALUES (2,'Priya',90)")
+cursor.execute("INSERT INTO student VALUES (3,'Amit',78)")
+
+# Save changes
+conn.commit()
+
+print("Database Created Successfully")
+
+# Close connection
+conn.close()
+
+OUTPUT
+Database Created Successfully
+
+PART B – CONNECT TO DATABASE AND RETRIEVE DATA
+import sqlite3
+
+# Connect to existing database
+conn = sqlite3.connect("student.db")
+
+print("Database Connected Successfully")
+
+# Create cursor
+cursor = conn.cursor()
+
+# Display student data
+cursor.execute("SELECT * FROM student")
+
+rows = cursor.fetchall()
+
+print("\nStudent Details")
+print("------------------------------")
+print("Roll\tName\tMarks")
+
+for row in rows:
+    print(row[0], "\t", row[1], "\t", row[2])
+
+# Close connection
+conn.close()
+
+print("\nConnection Closed")
+
+OUTPUT
+Database Connected Successfully
+
+Student Details
+------------------------------
+Roll    Name    Marks
+1       Rahul   85
+2       Priya   90
+3       Amit    78
+
+Connection Closed
+
+NOTE: Exact separator dash count is uncertain; handwritten output is partly cut off.

@@ -1,0 +1,79 @@
+PRACTICAL 11 – EXCEPTION HANDLING USING try, except, else AND finally
+
+CORE KEYWORDS
+try    : Holds the code that might raise an exception.
+except : Executes only if an exception occurs in the try block.
+else   : Executes only if the try block runs successfully without any exceptions.
+finally: Always executes, regardless of whether an error occurred or not.
+
+EXAMPLE A
+# Example A
+def divide_numbers(numerator, denominator):
+    try:
+        # Risky operation
+        result = numerator / denominator
+    except ZeroDivisionError as e:
+        # Handles a specific error
+        print(f" Error caught: Cannot divide by zero! Details: {e}")
+        result = None
+    else:
+        # Runs only if no exception occurs
+        print(f" Calculation successful! Result: {result}")
+    finally:
+        # Cleanup code that always runs
+        print(" Cleaning up operations... moving to next step.\n")
+    return result
+
+# Test cases
+print("--- Test Case 1: Valid Division ---")
+divide_numbers(10, 2)
+
+print("--- Test Case 2: Invalid Division ---")
+divide_numbers(10, 0)
+
+OUTPUT
+--- Test Case 1: Valid Division ---
+Calculation successful! Result: 5.0
+Cleaning up operations... moving to next step.
+
+--- Test Case 2: Invalid Division ---
+Error caught: Cannot divide by zero! Details: division by zero
+Cleaning up operations... moving to next step.
+
+EXAMPLE B
+#Example B
+def set_age(age):
+    if age < 0:
+        # Force stop the execution and throw an error
+        raise ValueError("Age cannot be a negative value!")
+    print(f"Age successfully set to: {age}")
+
+try:
+    set_age(-5)
+except ValueError as error:
+    print(f"Caught validation error: {error}")
+
+OUTPUT
+Caught validation error: Age cannot be a negative value!
+
+EXAMPLE C
+#Example C
+class InsufficientFundsError(Exception):
+    """Exception raised when a bank withdrawal exceeds the available balance."""
+    def __init__(self, balance, amount):
+        super().__init__(f"Attempted to withdraw ${amount} but balance is only ${balance}.")
+
+def withdraw_money(balance, amount):
+    if amount > balance:
+        raise InsufficientFundsError(balance, amount)
+    return balance - amount
+
+try:
+    withdraw_money(100, 250)
+except InsufficientFundsError as error:
+    print(f"Transaction Denied: {error}")
+
+OUTPUT
+Transaction Denied: Attempted to withdraw $250 but balance is only $100.
+
+NOTE: Some explanatory Markdown text was cut off at the page edge. F-string braces are reconstructed from the visible output.

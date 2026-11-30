@@ -1,0 +1,28 @@
+PRACTICAL 3 – PYTHON MODULE WITH MULTIPLE FUNCTIONS
+
+FILE: math1.py
+def add_numbers(a, b):
+    """Return the sum of two numbers"""
+    return (a+b)
+
+def multiply_numbers(a, b):
+    """Return the product of two numbers"""
+    return (a * b)
+
+def power_of(base, exponent):
+    return base ** exponent
+
+FILE: math2.py
+import math1
+# call the function using dot notation
+result_sum = math1.add_numbers(10, 5)
+result_mult = math1.multiply_numbers(10, 5)
+
+print(F"Sum:{result_sum}")
+print(F"Product:{result_mult}")
+
+OUTPUT
+Sum : 15
+product : 50
+
+NOTES: Docstrings normalized to triple quotes. Original f-string capitalization and spacing are not fully clear; recorded output spacing differs from code.
